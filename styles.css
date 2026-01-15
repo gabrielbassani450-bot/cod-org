@@ -1,0 +1,197 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap');
+
+body {
+    font-family: 'Playfair Display', serif;
+    background: #f4f4f4;
+    background-image: radial-gradient(circle at 25% 25%, #e0e0e0 0%, transparent 50%), radial-gradient(circle at 75% 75%, #d0d0d0 0%, transparent 50%);
+    background-size: 100px 100px;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    color: #222;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    justify-items: center;
+}
+
+h1, h2 {
+    text-align: center;
+    color: #222;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+h1::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 3px;
+    background: #ff4757;
+}
+
+form {
+    background: #fff;
+    padding: 30px;
+    border: 2px solid #222;
+    border-radius: 0;
+    box-shadow: 5px 5px 0 #222;
+    max-width: 500px;
+    width: 100%;
+    margin-bottom: 40px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    transform: rotate(-1deg);
+    transition: transform 0.3s ease;
+}
+
+form:hover {
+    transform: rotate(0deg);
+}
+
+label {
+    font-weight: 700;
+    color: #222;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #222;
+    border-radius: 0;
+    font-size: 16px;
+    font-family: inherit;
+    background: #fff;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input:focus {
+    outline: none;
+    border-color: #ff4757;
+    box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.2);
+}
+
+button {
+    padding: 12px;
+    background: #ff4757;
+    color: #fff;
+    border: 2px solid #222;
+    border-radius: 0;
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 3px 3px 0 #222;
+}
+
+button:hover {
+    background: #ff3742;
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #222;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+    max-width: 500px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+}
+
+li {
+    background: #fff;
+    padding: 15px;
+    border: 2px solid #222;
+    border-radius: 0;
+    box-shadow: 3px 3px 0 #222;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+li:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 5px 5px 0 #222;
+}
+
+li button {
+    width: auto;
+    padding: 8px 12px;
+    margin: 0;
+    background: #222;
+    color: #fff;
+    border: 2px solid #222;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+    box-shadow: 2px 2px 0 #222;
+}
+
+li button:hover {
+    background: #ff4757;
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 #222;
+}
+
+.mensagem {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 10px 20px;
+    border-radius: 0;
+    color: #fff;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    z-index: 1000;
+}
+
+.mensagem.success {
+    background: #2ed573;
+    border: 2px solid #222;
+    box-shadow: 3px 3px 0 #222;
+}
+
+.mensagem.error {
+    background: #ff4757;
+    border: 2px solid #222;
+    box-shadow: 3px 3px 0 #222;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    form, ul {
+        margin: 10px;
+        padding: 20px;
+    }
+    h1, h2 {
+        font-size: 20px;
+    }
+    li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
